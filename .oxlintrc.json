@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/context/*.tsx",
+        "src/app/router.tsx",
+        "src/components/ui/*.tsx",
+        "src/patterns/**/*.tsx",
+        "**/*.stories.tsx",
+        "**/*.test.{ts,tsx}",
+        "src/test/**",
+        ".storybook/**"
+      ],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    }
+  ]
+}

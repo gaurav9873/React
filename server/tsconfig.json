@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force"
+  },
+  "//": "The shared pricing module is type-checked here, but NOT its test — pricing.test.ts imports from '@/store/...' (a frontend-only alias) and is owned by the frontend's Vitest project.",
+  "include": ["src", "../shared/pricing.ts"]
+}

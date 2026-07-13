@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- lang="en" is not decoration: it tells a screen reader which pronunciation rules to
+     use. Without it, an English page can be read out with the wrong phonetics entirely. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ShopSphere — production React, built as an interview reference</title>
+    <meta
+      name="description"
+      content="A production-shaped e-commerce app (React 19, TypeScript, Tailwind, Express, MySQL) implementing every React concept a senior interview reaches for."
+    />
+
+    <!-- Sets the browser's own UI (scrollbars, form controls, the address bar on mobile)
+         to match the theme, so the chrome does not stay stubbornly white in dark mode. -->
+    <meta name="color-scheme" content="light dark" />
+
+    <!--
+      Applies the persisted theme BEFORE React boots.
+
+      Without this, the page paints in light mode, React mounts, ThemeProvider reads
+      localStorage, and only then does the .dark class land — producing a white flash on
+      every single load for dark-mode users. No amount of useLayoutEffect can fix that,
+      because React has not run yet. The only cure is a tiny synchronous script in <head>,
+      and this is why almost every real dark-mode implementation ships one.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('shopsphere.theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (_) {
+          /* Private-browsing Safari throws on localStorage. Fall back to light. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
